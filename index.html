@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{
+height:100vh;overflow:hidden;
+display:flex;justify-content:center;align-items:center;
+background:linear-gradient(135deg,#ffb6d5,#ffdff0,#fff4d6);
+}
+.card{
+width:min(92vw,520px);
+background:rgba(255,255,255,.75);
+backdrop-filter:blur(12px);
+border-radius:25px;
+padding:35px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,.15);
+position:relative;
+}
+h1{color:#ff4b86;font-size:2.2rem}
+p{margin:18px 0;color:#555;font-size:1.1rem;line-height:1.6}
+.hero{font-size:70px;animation:float 1.5s ease-in-out infinite alternate}
+button{
+padding:12px 26px;
+border:none;
+border-radius:40px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+transition:.25s;
+}
+.primary{background:#ff4b86;color:#fff}
+.primary:hover{transform:scale(1.08)}
+.run{background:#ececec;position:absolute}
+.hidden{display:none}
+#letter{
+text-align:left;
+background:#fff7fb;
+border-radius:15px;
+padding:18px;
+margin-top:20px;
+white-space:pre-line;
+}
+#final h2{color:#ff4b86}
+.fall{
+position:fixed;
+font-size:24px;
+pointer-events:none;
+animation:fall 5s linear forwards;
+}
+@keyframes float{
+from{transform:translateY(-6px)}
+to{transform:translateY(6px)}
+}
+@keyframes fall{
+from{transform:translateY(-30px);opacity:1}
+to{transform:translateY(110vh);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<div id="step1">
+<div class="hero">🥺🧸🌸</div>
+<h1>Can We Start Again?</h1>
+<p>I know I made mistakes. I don't expect everything to be fixed instantly... but I hope you'll give me one chance. 💗</p>
+<button class="primary" id="forgive">I'll Listen ❤️</button>
+<button class="run" id="leave">Nope 😤</button>
+</div>
+
+<div id="step2" class="hidden">
+<div class="hero">💌✨</div>
+<h1>A Letter For You</h1>
+<div id="letter"></div>
+<br>
+<button class="primary" id="next">Continue ➜</button>
+</div>
+
+<div id="step3" class="hidden">
+<div class="hero">❤️🌹</div>
+<h1>One Last Question...</h1>
+<p>Will you stay with me? 🥹</p>
+<button class="primary" id="yes">Yes, Always ❤️</button>
+<button class="run" id="hate">Never 😒</button>
+</div>
+
+<div id="final" class="hidden">
+<div class="hero">🎉💖🧸</div>
+<h2>You Just Made My Day!</h2>
+<p>Thank you for giving us another chance. 🌹<br>
+I'll keep choosing you, every single day. ❤️</p>
+</div>
+
+</div>
+
+<script>
+const msg=`Dear You,
+
+I know an apology can't erase everything.
+
+But I wanted you to know that I truly care,
+I miss your smile,
+and I hope we can create new happy memories together.
+
+❤️`;
+
+function run(btn){
+btn.style.left=Math.random()*(innerWidth-150)+"px";
+btn.style.top=Math.random()*(innerHeight-80)+"px";
+}
+["mouseover","click"].forEach(e=>{
+leave.addEventListener(e,()=>run(leave));
+hate.addEventListener(e,()=>run(hate));
+});
+
+forgive.onclick=()=>{
+step1.classList.add("hidden");
+step2.classList.remove("hidden");
+let i=0;
+let timer=setInterval(()=>{
+letter.textContent+=msg[i++];
+if(i>=msg.length) clearInterval(timer);
+},35);
+}
+
+next.onclick=()=>{
+step2.classList.add("hidden");
+step3.classList.remove("hidden");
+}
+
+yes.onclick=()=>{
+step3.classList.add("hidden");
+final.classList.remove("hidden");
+setInterval(()=>{
+let d=document.createElement("div");
+d.className="fall";
+d.innerHTML=["💖","💕","🌸","🧸","✨","💘","🌹"][Math.floor(Math.random()*7)];
+d.style.left=Math.random()*innerWidth+"px";
+document.body.appendChild(d);
+setTimeout(()=>d.remove(),5000);
+},160);
+}
+</script>
+</body>
+</html>
